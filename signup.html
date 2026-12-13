@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 | 정대희 프로필</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="index.html">정대희</a>
+            <nav>
+                <a href="index.html">자기소개</a>
+                <a href="photo.html">사진</a>
+                <a href="interests.html">관심사</a>
+                <a href="department.html">학과소개</a>
+                <a href="career.html">경력사항</a>
+                <a href="timetable.html">시간표</a>
+                <a href="signup.html" class="active">회원가입</a>
+                <a href="https://www.hansung.ac.kr" target="_blank" rel="noopener">학교 홈페이지</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="form-box">
+            <h1>회원가입</h1>
+            <p class="desc">회원가입 페이지 입니다.</p>
+            <div class="box">
+                <form id="signupForm" novalidate>
+                    <div class="field">
+                        <label for="name">이름 <span class="req">*</span></label>
+                        <input type="text" id="name" placeholder="홍길동">
+                        <p class="err" id="msg-name"></p>
+                    </div>
+                    <div class="field">
+                        <label for="userid">아이디 <span class="req">*</span></label>
+                        <input type="text" id="userid" placeholder="영문/숫자 4~12자">
+                        <p class="err" id="msg-userid"></p>
+                    </div>
+                    <div class="field">
+                        <label for="pw">비밀번호 <span class="req">*</span></label>
+                        <input type="password" id="pw" placeholder="영문+숫자 8자 이상">
+                        <p class="err" id="msg-pw"></p>
+                    </div>
+                    <div class="field">
+                        <label for="pw2">비밀번호 확인 <span class="req">*</span></label>
+                        <input type="password" id="pw2">
+                        <p class="err" id="msg-pw2"></p>
+                    </div>
+                    <div class="field">
+                        <label for="email">이메일 <span class="req">*</span></label>
+                        <input type="email" id="email" placeholder="example@hansung.ac.kr">
+                        <p class="err" id="msg-email"></p>
+                    </div>
+                    <div class="field">
+                        <label for="phone">전화번호 <span class="req">*</span></label>
+                        <input type="tel" id="phone" placeholder="010-0000-0000">
+                        <p class="err" id="msg-phone"></p>
+                    </div>
+                    <div class="field">
+                        <label for="birth">생년월일 <span class="req">*</span></label>
+                        <input type="date" id="birth">
+                        <p class="err" id="msg-birth"></p>
+                    </div>
+                    <div class="field">
+                        <label for="major">학과 <span class="req">*</span></label>
+                        <select id="major">
+                            <option value="">-- 선택하세요 --</option>
+                            <option value="호텔외식경영학과">호텔외식경영학과</option>
+                            <option value="AI/소프트웨어학과">AI/소프트웨어학과</option>
+                            <option value="융합행정학과">융합행정학과</option>
+                            <option value="뷰티디자인학과">뷰티디자인학과</option>
+                            <option value="비즈니스컨설팅학과">비즈니스컨설팅학과</option>
+                            <option value="기타">기타</option>
+                        </select>
+                        <p class="err" id="msg-major"></p>
+                    </div>
+                    <div class="field">
+                        <span class="label">성별 <span class="req">*</span></span>
+                        <div class="opts">
+                            <label><input type="radio" name="gender" value="남성"> 남성</label>
+                            <label><input type="radio" name="gender" value="여성"> 여성</label>
+                            <label><input type="radio" name="gender" value="선택 안 함"> 선택 안 함</label>
+                        </div>
+                        <p class="err" id="msg-gender"></p>
+                    </div>
+                    <div class="field">
+                        <span class="label">관심사</span>
+                        <div class="opts">
+                            <label><input type="checkbox" name="interest" value="음악 감상"> 음악 감상</label>
+                            <label><input type="checkbox" name="interest" value="맛집 탐방"> 맛집 탐방</label>
+                            <label><input type="checkbox" name="interest" value="콘서트 관람"> 콘서트 관람</label>
+                            <label><input type="checkbox" name="interest" value="영화 감상"> 영화 감상</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="intro">자기소개</label>
+                        <textarea id="intro" rows="3" placeholder="간단히 자기소개를 남겨 주세요."></textarea>
+                    </div>
+                    <div class="field">
+                        <label style="font-weight:normal;"><input type="checkbox" id="agree"> 이용약관에 동의합니다. <span
+                                class="req">*</span></label>
+                        <p class="err" id="msg-agree"></p>
+                    </div>
+                    <button type="submit">가입하기</button>
+                    <button type="reset" class="sub" id="resetBtn">초기화</button>
+                </form>
+
+                <div class="result" id="resultBox">
+                    <h2>가입이 완료되었습니다</h2>
+                    <dl>
+                        <dt>이름</dt>
+                        <dd id="r-name"></dd>
+                        <dt>아이디</dt>
+                        <dd id="r-id"></dd>
+                        <dt>이메일</dt>
+                        <dd id="r-email"></dd>
+                        <dt>전화번호</dt>
+                        <dd id="r-phone"></dd>
+                        <dt>생년월일</dt>
+                        <dd id="r-birth"></dd>
+                        <dt>성별</dt>
+                        <dd id="r-gender"></dd>
+                        <dt>학과</dt>
+                        <dd id="r-major"></dd>
+                        <dt>관심사</dt>
+                        <dd id="r-interest"></dd>
+                        <dt>자기소개</dt>
+                        <dd id="r-intro"></dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 정대희 (2502008) · 웹프로그래밍 기말과제
+    </footer>
+    <script src="js/signup.js"></script>
+
+</body>
+
+</html>
